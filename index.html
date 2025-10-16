@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC Shop - PUBG Mobile</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid transparent;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ff-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff4757, #ff3838);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+        }
+
+
+
+        .uc-icon {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ffd700, #ffb347);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .package-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 147, 30, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .package-card:hover::before {
+            opacity: 1;
+        }
+
+        .package-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .package-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .uc-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bonus-badge {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .package-features {
+            margin: 20px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .feature::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .package-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #f7931e, #ff6b35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .popular {
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .popular::after {
+            content: 'ПОПУЛЯРНЫЙ';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .payment-methods {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .payment-method:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ff6b35;
+        }
+
+        .modal h3 {
+            color: #ff6b35;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .security-info {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>
+            <div class="uc-icon">🎮</div>
+            TYNY UC SHOP
+        </h1>
+        <p>Пополните баланс, играйте в мини-игры и получайте эксклюзивные предметы!</p>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('pubg')">PUBG Mobile</button>
+            <button class="nav-tab" onclick="switchTab('freefire')">Free Fire</button>
+            <button class="nav-tab" onclick="switchTab('fifa')">FIFA Mobile</button>
+            <button class="nav-tab" onclick="switchTab('donate')">💎 VIP ДОНАТ</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PUBG Mobile Section -->
+        <div id="pubg-section" class="tab-section active">
+            <div class="user-info">
+                <h3>👤 Информация об аккаунте PUBG</h3>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="currentUC">0</span>
+                        <span class="stat-label">Текущий баланс UC</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="totalPurchases">0</span>
+                        <span class="stat-label">Всего покупок</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="playerLevel">1</span>
+                        <span class="stat-label">Уровень игрока</span>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ff6b35, #f7931e);">
+                        <span class="stat-value" id="userBalance">₽5000</span>
+                        <span class="stat-label">Ваш баланс</span>
+                    </div>
+                </div>
+            </div>
+
+        <h2>💎 Пакеты UC</h2>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">60 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Базовый пакет</div>
+                        <div class="feature">Мгновенное пополнение</div>
+                        <div class="feature">Безопасная покупка</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽59</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(60, 59)">Купить</button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">325 UC</div>
+                        <div class="bonus-badge">+5 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Популярный выбор</div>
+                        <div class="feature">Бонус +5 UC</div>
+                        <div class="feature">Экономия 8%</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽299</span>
+                        <span class="old-price">₽325</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(325, 299)">Купить</button>
+                </div>
+            </div>
+
+            <div class="package-card popular">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">660 UC</div>
+                        <div class="bonus-badge">+40 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Лучшее предложение</div>
+                        <div class="feature">Бонус +40 UC</div>
+                        <div class="feature">Экономия 15%</div>
+                        <div class="feature">Эксклюзивная рамка</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽599</span>
+                        <span class="old-price">₽700</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(660, 599)">Купить</button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">1800 UC</div>
+                        <div class="bonus-badge">+200 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Премиум пакет</div>
+                        <div class="feature">Огромный бонус +200 UC</div>
+                        <div class="feature">Экономия 20%</div>
+                        <div class="feature">Эксклюзивный титул</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽1599</span>
+                        <span class="old-price">₽2000</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(1800, 1599)">Купить</button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">3850 UC</div>
+                        <div class="bonus-badge">+650 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Максимальный пакет</div>
+                        <div class="feature">Мега бонус +650 UC</div>
+                        <div class="feature">Экономия 25%</div>
+                        <div class="feature">VIP статус на месяц</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽2999</span>
+                        <span class="old-price">₽4000</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(3850, 2999)">Купить</button>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div class="uc-amount">8100 UC</div>
+                        <div class="bonus-badge">+1900 UC</div>
+                    </div>
+                    <div class="package-features">
+                        <div class="feature">Элитный пакет</div>
+                        <div class="feature">Невероятный бонус +1900 UC</div>
+                        <div class="feature">Экономия 30%</div>
+                        <div class="feature">Эксклюзивные скины</div>
+                        <div class="feature">VIP статус на 3 месяца</div>
+                    </div>
+                    <div class="package-price">
+                        <span class="price">₽5999</span>
+                        <span class="old-price">₽8500</span>
+                    </div>
+                    <button class="buy-btn" onclick="openPurchaseModal(8100, 5999)">Купить</button>
+                </div>
+            </div>
+        </div>
+
+            <div class="payment-methods">
+                <h3>💳 Способы оплаты</h3>
+                <div class="payment-grid">
+                    <div class="payment-method">
+                        <span class="payment-icon">💳</span>
+                        <div>Банковская карта</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">📱</span>
+                        <div>СБП</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">🥝</span>
+                        <div>QIWI</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">💰</span>
+                        <div>ЮMoney</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">🎮</span>
+                        <div>Steam</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">₿</span>
+                        <div>Криптовалюта</div>
+                    </div>
+                </div>
+                
+                <div class="security-info">
+                    🔒 <strong>Безопасность гарантирована:</strong> Все платежи защищены SSL-шифрованием. 
+                    Мы не храним данные ваших карт. UC поступает на аккаунт мгновенно после оплаты.
+                </div>
+            </div>
+        </div>
+
+        <!-- Free Fire Section -->
+        <div id="freefire-section" class="tab-section">
+            <div class="user-info">
+                <h3>🔥 Информация об аккаунте Free Fire</h3>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="currentDiamonds">0</span>
+                        <span class="stat-label">Текущий баланс 💎</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="ffPurchases">0</span>
+                        <span class="stat-label">Всего покупок</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="ffLevel">1</span>
+                        <span class="stat-label">Уровень игрока</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>💎 Пакеты Diamonds</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">100 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Базовый пакет</div>
+                            <div class="feature">Мгновенное пополнение</div>
+                            <div class="feature">Безопасная покупка</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽79</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(100, 79)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">520 💎</div>
+                            <div class="bonus-badge">+20 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Популярный выбор</div>
+                            <div class="feature">Бонус +20 💎</div>
+                            <div class="feature">Экономия 10%</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽399</span>
+                            <span class="old-price">₽440</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(520, 399)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">1080 💎</div>
+                            <div class="bonus-badge">+80 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Лучшее предложение</div>
+                            <div class="feature">Бонус +80 💎</div>
+                            <div class="feature">Экономия 18%</div>
+                            <div class="feature">Эксклюзивная рамка</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽799</span>
+                            <span class="old-price">₽970</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(1080, 799)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">2200 💎</div>
+                            <div class="bonus-badge">+300 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Премиум пакет</div>
+                            <div class="feature">Огромный бонус +300 💎</div>
+                            <div class="feature">Экономия 22%</div>
+                            <div class="feature">Эксклюзивный титул</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽1599</span>
+                            <span class="old-price">₽2050</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(2200, 1599)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">5600 💎</div>
+                            <div class="bonus-badge">+1000 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Максимальный пакет</div>
+                            <div class="feature">Мега бонус +1000 💎</div>
+                            <div class="feature">Экономия 28%</div>
+                            <div class="feature">VIP статус на месяц</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽3999</span>
+                            <span class="old-price">₽5550</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(5600, 3999)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">11000 💎</div>
+                            <div class="bonus-badge">+2500 💎</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Элитный пакет</div>
+                            <div class="feature">Невероятный бонус +2500 💎</div>
+                            <div class="feature">Экономия 35%</div>
+                            <div class="feature">Эксклюзивные скины</div>
+                            <div class="feature">VIP статус на 3 месяца</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽7999</span>
+                            <span class="old-price">₽12300</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFFPurchaseModal(11000, 7999)">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIFA Mobile Section -->
+        <div id="fifa-section" class="tab-section">
+            <div class="user-info">
+                <h3>⚽ Информация об аккаунте FIFA Mobile</h3>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="currentFP">0</span>
+                        <span class="stat-label">Текущий баланс FIFA Points</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="fifaPurchases">0</span>
+                        <span class="stat-label">Всего покупок</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="fifaLevel">1</span>
+                        <span class="stat-label">Уровень игрока</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>⚽ Пакеты FIFA Points</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">500 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Базовый пакет</div>
+                            <div class="feature">Мгновенное пополнение</div>
+                            <div class="feature">Безопасная покупка</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽99</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(500, 99)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">1200 FP</div>
+                            <div class="bonus-badge">+50 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Популярный выбор</div>
+                            <div class="feature">Бонус +50 FP</div>
+                            <div class="feature">Экономия 12%</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽249</span>
+                            <span class="old-price">₽280</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(1200, 249)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">2500 FP</div>
+                            <div class="bonus-badge">+150 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Лучшее предложение</div>
+                            <div class="feature">Бонус +150 FP</div>
+                            <div class="feature">Экономия 18%</div>
+                            <div class="feature">Эксклюзивная форма</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽499</span>
+                            <span class="old-price">₽610</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(2500, 499)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">5000 FP</div>
+                            <div class="bonus-badge">+500 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Премиум пакет</div>
+                            <div class="feature">Огромный бонус +500 FP</div>
+                            <div class="feature">Экономия 25%</div>
+                            <div class="feature">Эксклюзивный стадион</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽999</span>
+                            <span class="old-price">₽1330</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(5000, 999)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">12000 FP</div>
+                            <div class="bonus-badge">+2000 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Максимальный пакет</div>
+                            <div class="feature">Мега бонус +2000 FP</div>
+                            <div class="feature">Экономия 30%</div>
+                            <div class="feature">VIP статус на месяц</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽2499</span>
+                            <span class="old-price">₽3570</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(12000, 2499)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">25000 FP</div>
+                            <div class="bonus-badge">+5000 FP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">Элитный пакет</div>
+                            <div class="feature">Невероятный бонус +5000 FP</div>
+                            <div class="feature">Экономия 35%</div>
+                            <div class="feature">Эксклюзивные игроки</div>
+                            <div class="feature">VIP статус на 3 месяца</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽4999</span>
+                            <span class="old-price">₽7690</span>
+                        </div>
+                        <button class="buy-btn" onclick="openFIFAPurchaseModal(25000, 4999)">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIP Donate Section -->
+        <div id="donate-section" class="tab-section">
+            <div class="user-info">
+                <h3>💎 VIP Донат - Поддержите все игры сразу!</h3>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="vipStatus">Обычный</span>
+                        <span class="stat-label">VIP Статус</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="totalDonated">₽0</span>
+                        <span class="stat-label">Всего пожертвовано</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="vipLevel">0</span>
+                        <span class="stat-label">VIP Уровень</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>🌟 VIP Донат Пакеты - Получите валюту для ВСЕХ игр!</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">СТАРТЕР</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">100 UC + 200 💎 + 500 FP</div>
+                            <div class="feature">VIP статус на 7 дней</div>
+                            <div class="feature">Эксклюзивный значок</div>
+                            <div class="feature">Приоритетная поддержка</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽199</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('starter', 199, {uc: 100, diamonds: 200, fp: 500}, 7)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">БРОНЗА</div>
+                            <div class="bonus-badge">🥉 VIP</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">500 UC + 1000 💎 + 2500 FP</div>
+                            <div class="feature">VIP статус на 30 дней</div>
+                            <div class="feature">Эксклюзивные скины</div>
+                            <div class="feature">Ежедневные бонусы</div>
+                            <div class="feature">Доступ к закрытым турнирам</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽799</span>
+                            <span class="old-price">₽1200</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('bronze', 799, {uc: 500, diamonds: 1000, fp: 2500}, 30)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">СЕРЕБРО</div>
+                            <div class="bonus-badge">🥈 VIP PRO</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">1200 UC + 2500 💎 + 6000 FP</div>
+                            <div class="feature">VIP PRO статус на 60 дней</div>
+                            <div class="feature">Все эксклюзивные предметы</div>
+                            <div class="feature">Персональный менеджер</div>
+                            <div class="feature">Участие в бета-тестах</div>
+                            <div class="feature">Удвоенные ежедневные награды</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽1999</span>
+                            <span class="old-price">₽3500</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('silver', 1999, {uc: 1200, diamonds: 2500, fp: 6000}, 60)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">ЗОЛОТО</div>
+                            <div class="bonus-badge">🥇 VIP ELITE</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">3000 UC + 6000 💎 + 15000 FP</div>
+                            <div class="feature">VIP ELITE статус на 90 дней</div>
+                            <div class="feature">Эксклюзивные анимации</div>
+                            <div class="feature">Приоритет в матчмейкинге</div>
+                            <div class="feature">Доступ к VIP серверам</div>
+                            <div class="feature">Персональные тренировки</div>
+                            <div class="feature">Утроенные награды</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽4999</span>
+                            <span class="old-price">₽8000</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('gold', 4999, {uc: 3000, diamonds: 6000, fp: 15000}, 90)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">ПЛАТИНА</div>
+                            <div class="bonus-badge">💎 VIP LEGEND</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">7000 UC + 14000 💎 + 35000 FP</div>
+                            <div class="feature">VIP LEGEND статус на 180 дней</div>
+                            <div class="feature">Все игровые преимущества</div>
+                            <div class="feature">Именной сервер</div>
+                            <div class="feature">Прямая связь с разработчиками</div>
+                            <div class="feature">Участие в создании контента</div>
+                            <div class="feature">Безлимитные бонусы</div>
+                            <div class="feature">Эксклюзивные ивенты</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽9999</span>
+                            <span class="old-price">₽18000</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('platinum', 9999, {uc: 7000, diamonds: 14000, fp: 35000}, 180)">Купить</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <div class="uc-amount">АЛМАЗ</div>
+                            <div class="bonus-badge">💎👑 VIP GOD</div>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature">15000 UC + 30000 💎 + 75000 FP</div>
+                            <div class="feature">VIP GOD статус НАВСЕГДА</div>
+                            <div class="feature">Абсолютно ВСЕ привилегии</div>
+                            <div class="feature">Персональная команда поддержки</div>
+                            <div class="feature">Влияние на игровой баланс</div>
+                            <div class="feature">Именные предметы в играх</div>
+                            <div class="feature">Пожизненные обновления</div>
+                            <div class="feature">Статус легенды сообщества</div>
+                            <div class="feature">Встреча с командой разработки</div>
+                        </div>
+                        <div class="package-price">
+                            <span class="price">₽24999</span>
+                            <span class="old-price">₽50000</span>
+                        </div>
+                        <button class="buy-btn" onclick="openDonateModal('diamond', 24999, {uc: 15000, diamonds: 30000, fp: 75000}, 999)">Купить</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <h3>💳 VIP Способы оплаты</h3>
+                <div class="payment-grid">
+                    <div class="payment-method">
+                        <span class="payment-icon">💳</span>
+                        <div>Банковская карта</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">📱</span>
+                        <div>СБП</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">🥝</span>
+                        <div>QIWI</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">💰</span>
+                        <div>ЮMoney</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">🎮</span>
+                        <div>Steam</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">₿</span>
+                        <div>Криптовалюта</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">🏦</span>
+                        <div>Банковский перевод</div>
+                    </div>
+                    <div class="payment-method">
+                        <span class="payment-icon">💎</span>
+                        <div>VIP Кредит</div>
+                    </div>
+                </div>
+                
+                <div class="security-info">
+                    👑 <strong>VIP Гарантии:</strong> Все VIP покупки защищены пожизненной гарантией. 
+                    Валюта зачисляется мгновенно во ВСЕ игры. VIP статус активируется автоматически. 
+                    Поддержка VIP клиентов 24/7. Возврат средств в течение 30 дней без вопросов.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer style="background: linear-gradient(135deg, #0a0a0a, #1a1a2e); border-top: 2px solid #ff6b35; margin-top: 50px; padding: 40px 0 20px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                <!-- О нас -->
+                <div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px; font-size: 1.2rem;">🎮 О TYNY UC SHOP</h4>
+                    <p style="color: #ccc; line-height: 1.6; margin-bottom: 15px;">
+                        Лучший магазин игровой валюты для PUBG Mobile, Free Fire и FIFA Mobile. 
+                        Быстро, безопасно, надежно!
+                    </p>
+                    <div style="display: flex; gap: 15px;">
+                        <div style="background: #ff6b35; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="color: white; font-weight: bold;">VK</span>
+                        </div>
+                        <div style="background: #ff6b35; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="color: white; font-weight: bold;">TG</span>
+                        </div>
+                        <div style="background: #ff6b35; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="color: white; font-weight: bold;">DS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Игры -->
+                <div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px; font-size: 1.2rem;">🎯 ИГРЫ</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" onclick="switchTab('pubg')" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">🎮 PUBG Mobile UC</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" onclick="switchTab('freefire')" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">🔥 Free Fire Diamonds</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" onclick="switchTab('fifa')" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">⚽ FIFA Mobile Points</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" onclick="switchTab('donate')" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">💎 VIP Донат</a></li>
+                    </ul>
+                </div>
+
+                <!-- Поддержка -->
+                <div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px; font-size: 1.2rem;">🛠️ ПОДДЕРЖКА</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">❓ Частые вопросы</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">💬 Онлайн чат</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">📧 Написать нам</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#ff6b35'" onmouseout="this.style.color='#ccc'">🔒 Гарантии</a></li>
+                    </ul>
+                </div>
+
+                <!-- Контакты -->
+                <div>
+                    <h4 style="color: #ff6b35; margin-bottom: 15px; font-size: 1.2rem;">📞 КОНТАКТЫ</h4>
+                    <div style="color: #ccc; line-height: 1.8;">
+                        <p style="margin: 8px 0;">📧 support@tynyshop.com</p>
+                        <p style="margin: 8px 0;">📱 +996 220986045</p>
+                        <p style="margin: 8px 0;">⏰ Поддержка 24/7</p>
+                        <p style="margin: 8px 0;">🌍 Работаем по всему миру</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div style="background: rgba(255, 107, 53, 0.1); border-radius: 15px; padding: 25px; margin-bottom: 30px;">
+                <h4 style="color: #ff6b35; text-align: center; margin-bottom: 20px; font-size: 1.3rem;">📊 СТАТИСТИКА МАГАЗИНА</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 5px;">50,000+</div>
+                        <div style="color: #ccc; font-size: 0.9rem;">Довольных клиентов</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 5px;">1,000,000+</div>
+                        <div style="color: #ccc; font-size: 0.9rem;">UC продано</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 5px;">99.9%</div>
+                        <div style="color: #ccc; font-size: 0.9rem;">Успешных операций</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 5px;">24/7</div>
+                        <div style="color: #ccc; font-size: 0.9rem;">Поддержка клиентов</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Гарантии -->
+            <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid #4CAF50; border-radius: 15px; padding: 20px; margin-bottom: 30px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🔒</div>
+                        <h5 style="color: #4CAF50; margin: 0 0 8px 0;">100% Безопасность</h5>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0;">SSL шифрование всех данных</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">⚡</div>
+                        <h5 style="color: #4CAF50; margin: 0 0 8px 0;">Мгновенная доставка</h5>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0;">UC поступает за 1-5 минут</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">💰</div>
+                        <h5 style="color: #4CAF50; margin: 0 0 8px 0;">Возврат средств</h5>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0;">Гарантия возврата 30 дней</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🏆</div>
+                        <h5 style="color: #4CAF50; margin: 0 0 8px 0;">Лучшие цены</h5>
+                        <p style="color: #ccc; font-size: 0.9rem; margin: 0;">Самые выгодные предложения</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Копирайт -->
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; text-align: center;">
+                <p style="color: #888; margin: 0; font-size: 0.9rem;">
+                    © 2024 TYNY UC SHOP. Все права защищены. | 
+                    <a href="#" style="color: #ff6b35; text-decoration: none;">Политика конфиденциальности</a> | 
+                    <a href="#" style="color: #ff6b35; text-decoration: none;">Условия использования</a>
+                </p>
+                <p style="color: #666; margin: 10px 0 0 0; font-size: 0.8rem;">
+                    TYNY UC SHOP не связан с PUBG Mobile, Free Fire или FIFA Mobile. Все торговые марки принадлежат их владельцам.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно VIP доната -->
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <h3>💎 VIP Донат</h3>
+            <div class="form-group">
+                <label for="donatePlayerId">Основной Player ID (для всех игр):</label>
+                <input type="text" id="donatePlayerId" class="form-control" placeholder="Введите ваш основной Player ID">
+            </div>
+            <div class="form-group">
+                <label for="donatePlayerName">Никнейм:</label>
+                <input type="text" id="donatePlayerName" class="form-control" placeholder="Ваш игровой никнейм">
+            </div>
+            <div class="form-group">
+                <label for="donateEmail">Email для VIP уведомлений:</label>
+                <input type="email" id="donateEmail" class="form-control" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Детали VIP пакета:</label>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                    <div><strong id="donatePackageName">Пакет</strong></div>
+                    <div>🎮 PUBG UC: <strong id="donateUC">0</strong></div>
+                    <div>🔥 Free Fire 💎: <strong id="donateDiamonds">0</strong></div>
+                    <div>⚽ FIFA Points: <strong id="donateFP">0</strong></div>
+                    <div>👑 VIP статус: <strong id="donateVipDays">0</strong> дней</div>
+                    <div>💰 Стоимость: <strong id="donatePrice">₽0</strong></div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeDonateModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="processDonate()">💎 VIP Оплата</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно покупки PUBG -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <h3>💎 Покупка UC</h3>
+            <div class="form-group">
+                <label for="playerId">Player ID (обязательно):</label>
+                <input type="text" id="playerId" class="form-control" placeholder="Введите ваш Player ID">
+            </div>
+            <div class="form-group">
+                <label for="playerName">Никнейм в игре:</label>
+                <input type="text" id="playerName" class="form-control" placeholder="Ваш никнейм">
+            </div>
+            <div class="form-group">
+                <label>Детали покупки:</label>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                    <div>Количество UC: <strong id="modalUC">0</strong></div>
+                    <div>Стоимость: <strong id="modalPrice">₽0</strong></div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closePurchaseModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="processPurchase()">Оплатить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно покупки Free Fire -->
+    <div id="ffPurchaseModal" class="modal">
+        <div class="modal-content">
+            <h3>💎 Покупка Diamonds</h3>
+            <div class="form-group">
+                <label for="ffPlayerId">Player ID (обязательно):</label>
+                <input type="text" id="ffPlayerId" class="form-control" placeholder="Введите ваш Player ID">
+            </div>
+            <div class="form-group">
+                <label for="ffPlayerName">Никнейм в игре:</label>
+                <input type="text" id="ffPlayerName" class="form-control" placeholder="Ваш никнейм">
+            </div>
+            <div class="form-group">
+                <label>Детали покупки:</label>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                    <div>Количество 💎: <strong id="ffModalDiamonds">0</strong></div>
+                    <div>Стоимость: <strong id="ffModalPrice">₽0</strong></div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeFFPurchaseModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="processFFPurchase()">Оплатить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно покупки FIFA Mobile -->
+    <div id="fifaPurchaseModal" class="modal">
+        <div class="modal-content">
+            <h3>⚽ Покупка FIFA Points</h3>
+            <div class="form-group">
+                <label for="fifaPlayerId">Player ID (обязательно):</label>
+                <input type="text" id="fifaPlayerId" class="form-control" placeholder="Введите ваш Player ID">
+            </div>
+            <div class="form-group">
+                <label for="fifaPlayerName">Никнейм в игре:</label>
+                <input type="text" id="fifaPlayerName" class="form-control" placeholder="Ваш никнейм">
+            </div>
+            <div class="form-group">
+                <label>Детали покупки:</label>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                    <div>Количество FIFA Points: <strong id="fifaModalFP">0</strong></div>
+                    <div>Стоимость: <strong id="fifaModalPrice">₽0</strong></div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeFIFAPurchaseModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="processFIFAPurchase()">Оплатить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные пользователя
+        let userData = {
+            currentUC: parseInt(localStorage.getItem('pubg_uc') || '0'),
+            totalPurchases: parseInt(localStorage.getItem('pubg_purchases') || '0'),
+            playerLevel: parseInt(localStorage.getItem('pubg_level') || '1'),
+            currentDiamonds: parseInt(localStorage.getItem('ff_diamonds') || '0'),
+            ffPurchases: parseInt(localStorage.getItem('ff_purchases') || '0'),
+            ffLevel: parseInt(localStorage.getItem('ff_level') || '1'),
+            currentFP: parseInt(localStorage.getItem('fifa_fp') || '0'),
+            fifaPurchases: parseInt(localStorage.getItem('fifa_purchases') || '0'),
+            fifaLevel: parseInt(localStorage.getItem('fifa_level') || '1'),
+            vipStatus: localStorage.getItem('vip_status') || 'Обычный',
+            totalDonated: parseInt(localStorage.getItem('total_donated') || '0'),
+            vipLevel: parseInt(localStorage.getItem('vip_level') || '0'),
+            vipExpiry: parseInt(localStorage.getItem('vip_expiry') || '0'),
+            balance: parseInt(localStorage.getItem('user_balance') || '5000')
+        };
+
+        // Переключение вкладок
+        function switchTab(tabName) {
+            // Скрыть все секции
+            document.querySelectorAll('.tab-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Показать выбранную секцию
+            document.getElementById(tabName + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Обновление отображения данных пользователя
+        function updateUserStats() {
+            document.getElementById('currentUC').textContent = userData.currentUC.toLocaleString();
+            document.getElementById('totalPurchases').textContent = userData.totalPurchases;
+            document.getElementById('playerLevel').textContent = userData.playerLevel;
+            document.getElementById('userBalance').textContent = '₽' + userData.balance.toLocaleString();
+            document.getElementById('currentDiamonds').textContent = userData.currentDiamonds.toLocaleString();
+            document.getElementById('ffPurchases').textContent = userData.ffPurchases;
+            document.getElementById('ffLevel').textContent = userData.ffLevel;
+            document.getElementById('currentFP').textContent = userData.currentFP.toLocaleString();
+            document.getElementById('fifaPurchases').textContent = userData.fifaPurchases;
+            document.getElementById('fifaLevel').textContent = userData.fifaLevel;
+            
+            // Обновляем VIP статус
+            updateVipStatus();
+            document.getElementById('vipStatus').textContent = userData.vipStatus;
+            document.getElementById('totalDonated').textContent = '₽' + userData.totalDonated.toLocaleString();
+            document.getElementById('vipLevel').textContent = userData.vipLevel;
+        }
+
+        // Обновление VIP статуса
+        function updateVipStatus() {
+            const now = Date.now();
+            if (userData.vipExpiry > 0 && userData.vipExpiry < now && userData.vipStatus !== 'VIP GOD') {
+                userData.vipStatus = 'Обычный';
+                userData.vipLevel = 0;
+            }
+        }
+
+        // Сохранение данных
+        function saveUserData() {
+            localStorage.setItem('pubg_uc', userData.currentUC.toString());
+            localStorage.setItem('pubg_purchases', userData.totalPurchases.toString());
+            localStorage.setItem('pubg_level', userData.playerLevel.toString());
+            localStorage.setItem('user_balance', userData.balance.toString());
+            localStorage.setItem('ff_diamonds', userData.currentDiamonds.toString());
+            localStorage.setItem('ff_purchases', userData.ffPurchases.toString());
+            localStorage.setItem('ff_level', userData.ffLevel.toString());
+            localStorage.setItem('fifa_fp', userData.currentFP.toString());
+            localStorage.setItem('fifa_purchases', userData.fifaPurchases.toString());
+            localStorage.setItem('fifa_level', userData.fifaLevel.toString());
+            localStorage.setItem('vip_status', userData.vipStatus);
+            localStorage.setItem('total_donated', userData.totalDonated.toString());
+            localStorage.setItem('vip_level', userData.vipLevel.toString());
+            localStorage.setItem('vip_expiry', userData.vipExpiry.toString());
+        }
+
+        // Открытие модального окна покупки
+        function openPurchaseModal(ucAmount, price) {
+            document.getElementById('modalUC').textContent = ucAmount.toLocaleString();
+            document.getElementById('modalPrice').textContent = '₽' + price.toLocaleString();
+            document.getElementById('purchaseModal').style.display = 'block';
+            
+            // Сохраняем данные покупки
+            window.currentPurchase = { ucAmount, price };
+        }
+
+        // Закрытие модального окна
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+            document.getElementById('playerId').value = '';
+            document.getElementById('playerName').value = '';
+        }
+
+        // Обработка покупки
+        function processPurchase() {
+            const playerId = document.getElementById('playerId').value.trim();
+            const playerName = document.getElementById('playerName').value.trim();
+            
+            if (!playerId) {
+                showNotification('Введите Player ID!', 'error');
+                return;
+            }
+
+            if (playerId.length < 8) {
+                showNotification('Player ID должен содержать минимум 8 символов!', 'error');
+                return;
+            }
+
+            // Симуляция успешной покупки
+            const { ucAmount, price } = window.currentPurchase;
+            
+            // Обновляем данные пользователя
+            userData.currentUC += ucAmount;
+            userData.totalPurchases += 1;
+            
+            // Повышение уровня при покупках
+            if (userData.totalPurchases % 3 === 0) {
+                userData.playerLevel += 1;
+            }
+            
+            saveUserData();
+            updateUserStats();
+            closePurchaseModal();
+            
+            showPurchaseSuccess(ucAmount, playerName || 'Игрок');
+        }
+
+        // Показать успешную покупку
+        function showPurchaseSuccess(ucAmount, playerName) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #4CAF50, #45a049);
+                color: white;
+                padding: 30px 40px;
+                border-radius: 20px;
+                text-align: center;
+                z-index: 1001;
+                box-shadow: 0 20px 40px rgba(76, 175, 80, 0.4);
+                animation: successPulse 0.5s ease;
+            `;
+            
+            successDiv.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">🎉</div>
+                <h3 style="margin: 0 0 10px 0;">Покупка успешна!</h3>
+                <p style="margin: 0; font-size: 1.1rem;">
+                    ${playerName}, вы получили <strong>${ucAmount.toLocaleString()} UC</strong>!<br>
+                    UC уже зачислены на ваш аккаунт.
+                </p>
+            `;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes successPulse {
+                    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+                    50% { transform: translate(-50%, -50%) scale(1.05); }
+                    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(successDiv);
+                document.head.removeChild(style);
+            }, 4000);
+        }
+
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? '#f44336' : '#4CAF50'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                    document.head.removeChild(style);
+                }
+            }, 3000);
+        }
+
+        // Free Fire функции
+        function openFFPurchaseModal(diamondAmount, price) {
+            document.getElementById('ffModalDiamonds').textContent = diamondAmount.toLocaleString();
+            document.getElementById('ffModalPrice').textContent = '₽' + price.toLocaleString();
+            document.getElementById('ffPurchaseModal').style.display = 'block';
+            
+            window.currentFFPurchase = { diamondAmount, price };
+        }
+
+        function closeFFPurchaseModal() {
+            document.getElementById('ffPurchaseModal').style.display = 'none';
+            document.getElementById('ffPlayerId').value = '';
+            document.getElementById('ffPlayerName').value = '';
+        }
+
+        function processFFPurchase() {
+            const playerId = document.getElementById('ffPlayerId').value.trim();
+            const playerName = document.getElementById('ffPlayerName').value.trim();
+            
+            if (!playerId) {
+                showNotification('Введите Player ID!', 'error');
+                return;
+            }
+
+            if (playerId.length < 8) {
+                showNotification('Player ID должен содержать минимум 8 символов!', 'error');
+                return;
+            }
+
+            const { diamondAmount, price } = window.currentFFPurchase;
+            
+            userData.currentDiamonds += diamondAmount;
+            userData.ffPurchases += 1;
+            
+            if (userData.ffPurchases % 3 === 0) {
+                userData.ffLevel += 1;
+            }
+            
+            saveUserData();
+            updateUserStats();
+            closeFFPurchaseModal();
+            
+            showFFPurchaseSuccess(diamondAmount, playerName || 'Игрок');
+        }
+
+        function showFFPurchaseSuccess(diamondAmount, playerName) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #ff4757, #ff3838);
+                color: white;
+                padding: 30px 40px;
+                border-radius: 20px;
+                text-align: center;
+                z-index: 1001;
+                box-shadow: 0 20px 40px rgba(255, 71, 87, 0.4);
+                animation: successPulse 0.5s ease;
+            `;
+            
+            successDiv.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">🔥</div>
+                <h3 style="margin: 0 0 10px 0;">Покупка успешна!</h3>
+                <p style="margin: 0; font-size: 1.1rem;">
+                    ${playerName}, вы получили <strong>${diamondAmount.toLocaleString()} 💎</strong>!<br>
+                    Diamonds уже зачислены на ваш аккаунт.
+                </p>
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(successDiv)) {
+                    document.body.removeChild(successDiv);
+                }
+            }, 4000);
+        }
+
+        // FIFA Mobile функции
+        function openFIFAPurchaseModal(fpAmount, price) {
+            document.getElementById('fifaModalFP').textContent = fpAmount.toLocaleString();
+            document.getElementById('fifaModalPrice').textContent = '₽' + price.toLocaleString();
+            document.getElementById('fifaPurchaseModal').style.display = 'block';
+            
+            window.currentFIFAPurchase = { fpAmount, price };
+        }
+
+        function closeFIFAPurchaseModal() {
+            document.getElementById('fifaPurchaseModal').style.display = 'none';
+            document.getElementById('fifaPlayerId').value = '';
+            document.getElementById('fifaPlayerName').value = '';
+        }
+
+        function processFIFAPurchase() {
+            const playerId = document.getElementById('fifaPlayerId').value.trim();
+            const playerName = document.getElementById('fifaPlayerName').value.trim();
+            
+            if (!playerId) {
+                showNotification('Введите Player ID!', 'error');
+                return;
+            }
+
+            if (playerId.length < 8) {
+                showNotification('Player ID должен содержать минимум 8 символов!', 'error');
+                return;
+            }
+
+            const { fpAmount, price } = window.currentFIFAPurchase;
+            
+            userData.currentFP += fpAmount;
+            userData.fifaPurchases += 1;
+            
+            if (userData.fifaPurchases % 3 === 0) {
+                userData.fifaLevel += 1;
+            }
+            
+            saveUserData();
+            updateUserStats();
+            closeFIFAPurchaseModal();
+            
+            showFIFAPurchaseSuccess(fpAmount, playerName || 'Игрок');
+        }
+
+        function showFIFAPurchaseSuccess(fpAmount, playerName) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #00a8ff, #0078ff);
+                color: white;
+                padding: 30px 40px;
+                border-radius: 20px;
+                text-align: center;
+                z-index: 1001;
+                box-shadow: 0 20px 40px rgba(0, 168, 255, 0.4);
+                animation: successPulse 0.5s ease;
+            `;
+            
+            successDiv.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">⚽</div>
+                <h3 style="margin: 0 0 10px 0;">Покупка успешна!</h3>
+                <p style="margin: 0; font-size: 1.1rem;">
+                    ${playerName}, вы получили <strong>${fpAmount.toLocaleString()} FIFA Points</strong>!<br>
+                    FP уже зачислены на ваш аккаунт.
+                </p>
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(successDiv)) {
+                    document.body.removeChild(successDiv);
+                }
+            }, 4000);
+        }
+
+        // VIP Донат функции
+        function openDonateModal(packageName, price, rewards, vipDays) {
+            const packageNames = {
+                'starter': 'СТАРТЕР',
+                'bronze': 'БРОНЗА 🥉',
+                'silver': 'СЕРЕБРО 🥈',
+                'gold': 'ЗОЛОТО 🥇',
+                'platinum': 'ПЛАТИНА 💎',
+                'diamond': 'АЛМАЗ 💎👑'
+            };
+            
+            document.getElementById('donatePackageName').textContent = packageNames[packageName];
+            document.getElementById('donateUC').textContent = rewards.uc.toLocaleString();
+            document.getElementById('donateDiamonds').textContent = rewards.diamonds.toLocaleString();
+            document.getElementById('donateFP').textContent = rewards.fp.toLocaleString();
+            document.getElementById('donateVipDays').textContent = vipDays === 999 ? 'НАВСЕГДА' : vipDays;
+            document.getElementById('donatePrice').textContent = '₽' + price.toLocaleString();
+            document.getElementById('donateModal').style.display = 'block';
+            
+            window.currentDonate = { packageName, price, rewards, vipDays };
+        }
+
+        function closeDonateModal() {
+            document.getElementById('donateModal').style.display = 'none';
+            document.getElementById('donatePlayerId').value = '';
+            document.getElementById('donatePlayerName').value = '';
+            document.getElementById('donateEmail').value = '';
+        }
+
+        function processDonate() {
+            const playerId = document.getElementById('donatePlayerId').value.trim();
+            const playerName = document.getElementById('donatePlayerName').value.trim();
+            const email = document.getElementById('donateEmail').value.trim();
+            
+            if (!playerId) {
+                showNotification('Введите Player ID!', 'error');
+                return;
+            }
+
+            if (playerId.length < 8) {
+                showNotification('Player ID должен содержать минимум 8 символов!', 'error');
+                return;
+            }
+
+            if (!email) {
+                showNotification('Введите email для VIP уведомлений!', 'error');
+                return;
+            }
+
+            const { packageName, price, rewards, vipDays } = window.currentDonate;
+            
+            // Добавляем валюту во все игры
+            userData.currentUC += rewards.uc;
+            userData.currentDiamonds += rewards.diamonds;
+            userData.currentFP += rewards.fp;
+            
+            // Обновляем VIP статус
+            userData.totalDonated += price;
+            userData.vipLevel = Math.floor(userData.totalDonated / 1000) + 1;
+            
+            const vipStatuses = {
+                'starter': 'VIP Стартер',
+                'bronze': 'VIP Бронза 🥉',
+                'silver': 'VIP Серебро 🥈',
+                'gold': 'VIP Золото 🥇',
+                'platinum': 'VIP Платина 💎',
+                'diamond': 'VIP GOD 💎👑'
+            };
+            
+            userData.vipStatus = vipStatuses[packageName];
+            
+            if (vipDays === 999) {
+                userData.vipExpiry = 0; // Навсегда
+            } else {
+                userData.vipExpiry = Date.now() + (vipDays * 24 * 60 * 60 * 1000);
+            }
+            
+            // Повышаем уровни во всех играх
+            userData.playerLevel += Math.floor(rewards.uc / 1000) + 1;
+            userData.ffLevel += Math.floor(rewards.diamonds / 1000) + 1;
+            userData.fifaLevel += Math.floor(rewards.fp / 1000) + 1;
+            
+            saveUserData();
+            updateUserStats();
+            closeDonateModal();
+            
+            showDonateSuccess(packageName, playerName || 'VIP Игрок', rewards);
+        }
+
+        function showDonateSuccess(packageName, playerName, rewards) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #9c27b0, #673ab7);
+                color: white;
+                padding: 40px;
+                border-radius: 25px;
+                text-align: center;
+                z-index: 1001;
+                box-shadow: 0 25px 50px rgba(156, 39, 176, 0.5);
+                animation: vipPulse 0.8s ease;
+                max-width: 500px;
+            `;
+            
+            const packageNames = {
+                'starter': 'СТАРТЕР',
+                'bronze': 'БРОНЗА 🥉',
+                'silver': 'СЕРЕБРО 🥈',
+                'gold': 'ЗОЛОТО 🥇',
+                'platinum': 'ПЛАТИНА 💎',
+                'diamond': 'АЛМАЗ 💎👑'
+            };
+            
+            successDiv.innerHTML = `
+                <div style="font-size: 4rem; margin-bottom: 20px;">👑</div>
+                <h3 style="margin: 0 0 15px 0; color: #ffd700;">VIP ДОНАТ УСПЕШЕН!</h3>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin: 20px 0;">
+                    <h4 style="margin: 0 0 15px 0;">${packageNames[packageName]}</h4>
+                    <p style="margin: 5px 0;">🎮 PUBG: +${rewards.uc.toLocaleString()} UC</p>
+                    <p style="margin: 5px 0;">🔥 Free Fire: +${rewards.diamonds.toLocaleString()} 💎</p>
+                    <p style="margin: 5px 0;">⚽ FIFA: +${rewards.fp.toLocaleString()} FP</p>
+                </div>
+                <p style="margin: 10px 0; font-size: 1.2rem; color: #ffd700;">
+                    Добро пожаловать в VIP, ${playerName}!<br>
+                    Все привилегии уже активированы!
+                </p>
+            `;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes vipPulse {
+                    0% { transform: translate(-50%, -50%) scale(0.3) rotate(-10deg); opacity: 0; }
+                    50% { transform: translate(-50%, -50%) scale(1.1) rotate(5deg); }
+                    100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(successDiv)) {
+                    document.body.removeChild(successDiv);
+                    document.head.removeChild(style);
+                }
+            }, 6000);
+        }
+
+        // Закрытие модального окна при клике вне его
+        document.getElementById('purchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePurchaseModal();
+            }
+        });
+
+        document.getElementById('ffPurchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFFPurchaseModal();
+            }
+        });
+
+        document.getElementById('fifaPurchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFIFAPurchaseModal();
+            }
+        });
+
+        document.getElementById('donateModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDonateModal();
+            }
+        });
+
+        // Обработка нажатия Enter в полях ввода
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('purchaseModal').style.display === 'block') {
+                    processPurchase();
+                } else if (document.getElementById('ffPurchaseModal').style.display === 'block') {
+                    processFFPurchase();
+                } else if (document.getElementById('fifaPurchaseModal').style.display === 'block') {
+                    processFIFAPurchase();
+                } else if (document.getElementById('donateModal').style.display === 'block') {
+                    processDonate();
+                }
+            }
+            if (e.key === 'Escape') {
+                closePurchaseModal();
+                closeFFPurchaseModal();
+                closeFIFAPurchaseModal();
+                closeDonateModal();
+            }
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserStats();
+            
+            // Добавляем анимацию появления карточек
+            const cards = document.querySelectorAll('.package-card, .game-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f753fad0a8ace3',t:'MTc2MDYxNTMxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
